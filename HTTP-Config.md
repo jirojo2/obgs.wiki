@@ -1,0 +1,18 @@
+Apache config example:
+```
+<VirtualHost *:80>
+	DocumentRoot "/Users/josi/Dev/obgs/frontend/public"
+	ServerName obgs.local
+	ErrorLog "/private/var/log/apache2/obgs-error_log"
+	CustomLog "/private/var/log/apache2/obgs-access_log" common
+	
+	ProxyPass /api/ http://localhost:5000/
+	ProxyPassReverse /api/ http://localhost:5000/
+
+	<Directory "/Users/josi/Dev/obgs/frontend/public">
+		Options +Indexes +MultiViews +FollowSymLinks
+	    AllowOverride All
+	    Require all granted
+	</Directory>
+</VirtualHost>
+```
