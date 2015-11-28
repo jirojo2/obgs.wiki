@@ -16,3 +16,17 @@ Apache config example:
 	</Directory>
 </VirtualHost>
 ```
+
+Nginx config example
+```
+server {
+    listen 80;
+
+    root /srv/obgs/frontend/public;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://localhost:5000/;
+    }
+}
+```
