@@ -19,6 +19,7 @@ Apache config example:
 We need to enable mod_proxy and restart Apache
 ```
 a2enmod proxy
+a2enmod proxy_http
 service apache2 restart
 ```
 
