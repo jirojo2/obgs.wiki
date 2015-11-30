@@ -16,6 +16,11 @@ Apache config example:
 	</Directory>
 </VirtualHost>
 ```
+We need to enable mod_proxy and restart Apache
+```
+a2enmod proxy
+service apache2 restart
+```
 
 Nginx config example
 ```
